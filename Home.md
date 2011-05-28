@@ -7,7 +7,7 @@ Split is a rack based ab testing framework designed to work with Rails, Sinatra 
 ## Examples
 
 * [[Using with Rails]]
-* [[Using with Sinatra]]
+* [Using with Sinatra](https://github.com/andrew/split-sinatra-example)
 
 ## Roadmap
 
