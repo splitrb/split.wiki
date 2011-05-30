@@ -15,7 +15,6 @@ Split is a rack based ab testing framework designed to work with Rails, Sinatra 
 
 * Filters (ignore robots/certain ip addresses etc)
 * Live updating dashboard
-* Reset tests from dashboard
 * Rest API
 * Javascript ab testing
 * Improved documentation
