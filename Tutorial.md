@@ -40,8 +40,33 @@ Then update your bundle with:
 
 # Config
 
-* split config
-* redis config
+Split is designed to work out of the box and requires zero configuration but there are a number of configuration options that can be overridden if you need something off the beaten track.
+
+## Robot detection
+
+Split ignores visitors that appear to be robots or spiders to avoid skewing any results, by default compares the useragent of the visit with this regular expression:
+
+    /\b(Baidu|Gigabot|Googlebot|libwww-perl|lwp-trivial|msnbot|SiteUptime|Slurp|WordPress|ZIBB|ZyBorg)\b/i
+
+You can override this by putting the following code in `config/initializers/split.rb`:
+
+    Split.configure do |config|
+      config.robot_regex = /my_custom_robot_regex/
+    end
+
+## Ignore visits from certain ip addresses
+
+Split also has the ability to ignore visits from a range of ip addresses, you may wish to ignore yourself or people from your office from skewing the results so you can add the following code to `config/initializers/split.rb`:
+
+    Split.configure do |config|
+      config.ignore_ip_addresses << '81.19.48.130'
+    end
+
+Note: `config.ignore_ip_addresses` expects an array of ip addresses
+
+## Redis configuration
+
+    Split.redis
 
 # Defining an A/B test
 
