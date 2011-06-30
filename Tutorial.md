@@ -20,7 +20,7 @@ If you are on ubuntu or debian you can install redis using apt-get:
 
     $ sudo apt-get install redis-server
 
-Otherwise you can compile it from source using he instructions on the redis.io website: <http://redis.io/download>
+Otherwise you can compile it from source using the instructions on the redis.io website: <http://redis.io/download>
 
 _Note: redis is not officially supported on windows_
 
@@ -128,7 +128,7 @@ The first alternative ('Sign up now') is the control, it should be the original 
 
 The second alternative ('Join Today') will be tested against the first to see if it is an improvement. You can add as many alternatives as you like:
 
-  <%= link_to ab_test('link_text', 'Signup', 'Join', 'Become a member', 'Signin', 'Login'), signup_path %>
+    <%= link_to ab_test('link_text', 'Signup', 'Join', 'Become a member', 'Signin', 'Login'), signup_path %>
 
 But remember that it will take longer to reach a good confidence level the more alternatives you provide.
 
