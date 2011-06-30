@@ -38,12 +38,18 @@ Then update your bundle with:
 
     $ bundle install
 
-# Setup
+# Config
 
-
+* split config
+* redis config
 
 # Defining an A/B test
 
-
+* ab_test
+* finished
 
 # Viewing the results
+
+* added the dashboard
+* what the results mean
+* futher reading
