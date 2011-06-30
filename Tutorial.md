@@ -66,7 +66,53 @@ Note: `config.ignore_ip_addresses` expects an array of ip addresses
 
 ## Redis configuration
 
-    Split.redis
+By default split will connect to a local redis server on port 6379.
+
+You may want to change the Redis host and port Split connects to, or
+set various other options at startup.
+
+Split has a `redis` setter which can be given a string or a Redis
+object. This means if you're already using Redis in your app, Split
+can re-use the existing connection.
+
+Some different examples of changing the redis config:
+
+    Split.redis = 'localhost:6379'
+    Split.redis = $redis
+
+For our rails app we have a `config/initializers/split.rb` file where
+we load `config/split.yml` by hand and set the Redis information
+appropriately.
+
+Here's our `config/split.yml`:
+
+    development: localhost:6379
+    test: localhost:6379
+    staging: redis1.example.com:6379
+    fi: localhost:6379
+    production: redis1.example.com:6379
+
+And our initializer (`config/initializers/split`):
+
+    rails_root = ENV['RAILS_ROOT'] || File.dirname(__FILE__) + '/../..'
+    rails_env = ENV['RAILS_ENV'] || 'development'
+
+    split_config = YAML.load_file(rails_root + '/config/split.yml')
+    Split.redis = split_config[rails_env]
+
+## Namespaces
+
+If you're running multiple, separate instances of Split you may want
+to namespace the keyspaces so they do not overlap. This is not unlike
+the approach taken by many memcached clients.
+
+This feature is provided by the [redis-namespace][rs] library, which
+Split uses by default to separate the keys it manages from other keys
+in your Redis server.
+
+Simply use the `Split.redis.namespace` accessor:
+
+    Split.redis.namespace = "split:blog"
 
 # Defining an A/B test
 
