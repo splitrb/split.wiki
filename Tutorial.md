@@ -114,7 +114,9 @@ Simply use the `Split.redis.namespace` accessor:
 
     Split.redis.namespace = "split:blog"
 
-# Defining an A/B test
+# Usage
+
+## Defining an A/B test
 
 To define an experiment you use the `ab_test` method in your controller or views to provide two or more different interfaces that your visitors may see. For example, in your view:
 
@@ -130,7 +132,15 @@ The second alternative ('Join Today') will be tested against the first to see if
 
 But remember that it will take longer to reach a good confidence level the more alternatives you provide.
 
-* finished
+## Tracking conversions
+
+To measure how the alternative has impacted the conversion rate of your experiment you need to mark a visitor as reaching the conversion point. You do this with the `finished` method.
+
+    finished('link_text')
+
+Usually you would place this in your controller, for example after a user has been created during the signup process.
+
+_Once a user has finished the conversion their split session is reset._
 
 # Viewing the results
 
