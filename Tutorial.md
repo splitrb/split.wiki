@@ -8,7 +8,7 @@ First lets create our rails app:
     $ rails new split-example
     $ cd split-example
 
-We'll also need redis installed on for split to store its data.
+We'll also need redis (2.0 or greater) installed on for split to store its data.
 
 If you are on a mac, you can install redis using [homebrew](https://github.com/mxcl/homebrew):
 
@@ -28,11 +28,15 @@ Then we need to add split as a dependency, so we add the following to our `Gemfi
 
     gem 'split'
 
+If you are using Ruby 1.8.x then you will likely want to also use the SystemTimer gem if you want to make sure the Redis client will not hang.
+
+Put the following in your gemfile as well:
+
+    gem 'SystemTimer'
+
 Then update your bundle with:
 
     $ bundle install
-
-
 
 # Setup
 
