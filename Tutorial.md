@@ -144,6 +144,36 @@ _Once a user has finished the conversion their split session is reset._
 
 # Viewing the results
 
-* added the dashboard
+## Dashboard
+
+Split comes with a Sinatra-based front end to get an overview of how your experiments are doing.
+
+You can mount this inside your app using Rack::URLMap in your `config.ru`
+
+    require 'split/dashboard'
+
+    run Rack::URLMap.new \
+      "/"       => Your::App.new,
+      "/split" => Split::Dashboard.new
+
+You may want to password protect that page, you can do so with `Rack::Auth::Basic`
+
+    Split::Dashboard.use Rack::Auth::Basic do |username, password|
+      username == 'admin' && password == 'p4s5w0rd'
+    end
+
+You can also mount the dashboards within the rails router.
+
+Add the following to `config/initializers/split`
+
+    require 'split/dashboard'
+
+Then in `config/routes` add:
+
+    Rails::Application.routes do
+      match "/split", :to => Split::Dashboard.new
+    end
+
+## TODO
 * what the results mean
 * futher reading
