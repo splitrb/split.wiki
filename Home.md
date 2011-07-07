@@ -2,6 +2,10 @@
 
 Split is a rack based ab testing framework designed to work with Rails, Sinatra or any other rack based app.
 
+## Tutorial
+
+[[Tutorial]] - A guide to help you start ab testing with split
+
 ## Examples
 
 * [Using with Rails](https://github.com/semanticart/split-rails-example)
