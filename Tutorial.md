@@ -173,7 +173,3 @@ Then in `config/routes` add:
     Rails::Application.routes do
       match "/split", :to => Split::Dashboard.new
     end
-
-## TODO
-* what the results mean
-* futher reading
