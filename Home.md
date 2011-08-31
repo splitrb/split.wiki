@@ -1,10 +1,10 @@
 ## About
 
-Split is a rack based ab testing framework designed to work with Rails, Sinatra or any other rack based app.
+Split is a Rack-based A/B testing framework designed to work with Rails, Sinatra or any other Rack-based app.
 
 ## Tutorial
 
-[[Tutorial]] - A guide to help you start ab testing with split
+[[Tutorial]] - A guide to help you start A/B testing with split
 
 ## Examples
 
@@ -13,14 +13,14 @@ Split is a rack based ab testing framework designed to work with Rails, Sinatra 
 
 ## Extensions
 
-* [Split::Export](http://github.com/andrew/split-export) - easily export ab test data out of Split
-* [Split::Analytics](http://github.com/andrew/split-analytics) - push test data to google analytics
+* [Split::Export](http://github.com/andrew/split-export) - easily export A/B test data out of Split
+* [Split::Analytics](http://github.com/andrew/split-analytics) - push test data to Google Analytics
 
 ## Roadmap
 
 ### Some of the upcoming features in split, in no particular order:
 
 * Live updating dashboard
-* Rest API
-* Javascript ab testing
+* REST API
+* Javascript A/B testing
 * Improved documentation
