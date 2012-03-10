@@ -23,7 +23,12 @@ Fragment caching stores a segment of a page in cache referenced by a key which i
 
 This is the easiest form of caching to integrate with split as you can add your alternative name to the fragment's cache key, rendering the correct fragment for the alternative that the current user should be seeing
 
-*code example here*
+    <% alternative = ab_test('design_change', 'old', 'new') %>
+    <% cache("recommendations-#{alternative}") do %>
+      <div id='<% alternative %>'>
+        <% slow_loading_database_call(alternative) %>
+      </div>
+    <% end %>
 
 ## Action Caching
 
