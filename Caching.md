@@ -15,7 +15,7 @@ In this situation you can use two different methods for starting the test:
 
  * Use different urls for alternatives - redirect a user though a controller action which sets the alternatives for a new user and redirects to the correct url for that alternative (a page cached template).
 
- * Alter the page with javascript instead of in the template - this involves creating a (uncached) controller action that returns some json with the alternative a user should be seeing, on page load some javascript will load this json and then running a callback which customises the page for that alternative. *A split extension is in the works to easily provide this functionality: <https://github.com/andrew/split-api>*
+ * Alter the page with javascript instead of in the template - this involves creating a (uncached) controller action that returns some json with the alternative a user should be seeing, on page load some javascript will load this json and then running a callback which customises the page for that alternative. <br />*A split extension is in the works to easily provide this functionality: <https://github.com/andrew/split-api>*
 
 ## Fragment Caching
 
