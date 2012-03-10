@@ -4,12 +4,18 @@ This can interfere with running A/B tests as you may cache the template of an al
 
 Below are a number of different caching techniques used in Rails (and sinatra) and how best to use Split with them.
 
+*Note: These examples and suggestions are for starting experiments rather than completing them, which usually involves writing to a database or some other controller based logic which is unlikely to be cached.*
+
 ## Page Caching
 
 Page caching usually stores the full html contents of the page on disk, often with apache/nginx serving up the 
 html directly, never hitting your application logic.
 
-*different urls or javascript*
+In this situation you can use two different methods for starting the test:
+
+ * Use different urls for alternatives - redirect a user though a controller action which sets the alternatives for a new user and redirects to the correct url for that alternative (a page cached template).
+
+ * Alter the page with javascript instead of in the template - this involves creating a (uncached) controller action that returns some json with the alternative a user should be seeing, on page load some javascript will load this json and then running a callback which customises the page for that alternative. *A split extension is in the works to easily provide this functionality: <https://github.com/andrew/split-api>*
 
 ## Fragment Caching
 
