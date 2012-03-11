@@ -2,10 +2,10 @@
 
 Split is a Rack-based A/B testing framework designed to work with Rails, Sinatra or any other Rack-based app.
 
-## Tutorial
+## Guides
 
-[[Tutorial]] - A guide to help you start A/B testing with split
-[[Caching]] - Techniques and tips for using split with heavily cached pages
+* [[Tutorial]] - A guide to help you start A/B testing with split
+* [[Caching]] - Techniques and tips for using split with heavily cached pages
 
 ## Examples
 
