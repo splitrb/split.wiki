@@ -46,6 +46,7 @@ Proxy caching is where you place software such as Varnish between your web serve
 Often this will mean that a user never interacts with the routing or controller logic of your application. The same options as page caching can be used when a/b testing through a proxy cache.
 
 You can also include the ab_test alternative in the generation of etags which will ensure that users on separate alternatives never get an incorrectly cached page, this may be too inefficient though.
+
 ```ruby
 response.etag = @etag = [
   User.find(params[:id]),
