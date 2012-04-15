@@ -1,6 +1,3 @@
-These are a couple of things I found out (or so I may think) by using split for ab-testing. Please feel free to add or comment anything. 
-
-
 * The old version should be given as the first attribute in tha abTesting
        E.g  abtest( AbTestName, OldVersion, NewVersion1, NewVersion2, etc)
 
@@ -51,5 +48,4 @@ When you want to retake the code simply click “Reset Data” or “Delete” f
       * The conversion rate has 2 attributes
             * The percentage that appears in black letters that is calculated by the percentage of those who took the test and finalized.
 
-            * The percentage that appears in red or green color that is the percentage of comparison to the control alternative.
-This is calculated by: ( Alternatives’ Conversion / Controls’ Conversion) - 1
+            * The percentage that appears in red or green color that is the percentage of comparison to the control alternative. This is calculated by: ( Alternatives’ Conversion / Controls’ Conversion) - 1
