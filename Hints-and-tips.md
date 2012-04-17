@@ -1,5 +1,8 @@
-* The old version should be given as the first attribute in tha abTesting
-       E.g  abtest( AbTestName, OldVersion, NewVersion1, NewVersion2, etc)
+* The old version should be given as the first attribute in the ab test:  
+
+    ```ruby
+    ab_test("ab_test_name", "old version", "new version 1", "new version 2", etc...)
+    ```
 
    * This will help to set it as a fallback (called control) when the redis connection fails
    * Also this means that any other alternative is compared statistically with this in the dashboard
