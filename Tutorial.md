@@ -198,7 +198,7 @@ You may want to password protect that page, you can do so with `Rack::Auth::Basi
 
 You can also mount the dashboards within the rails router.
 
-Change the gamefile to the following:
+Change the Gemfile to the following:
 
 ```ruby
 gem 'split', require: 'split/dashboard'
