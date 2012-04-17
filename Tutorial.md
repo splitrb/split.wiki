@@ -4,21 +4,27 @@ This tutorial covers getting started with split on a Rails 3.0 app.
 
 First lets create our rails app:
 
-    $ gem install rails
-    $ rails new split-example
-    $ cd split-example
+```bash
+$ gem install rails
+$ rails new split-example
+$ cd split-example
+```
 
 We'll also need redis (2.0 or greater) installed on for split to store its data.
 
 If you are on a mac, you can install redis using [homebrew](https://github.com/mxcl/homebrew):
 
-    $ brew install redis
+```bash
+$ brew install redis
+```
 
 And then follow the instructions.
 
 If you are on ubuntu or debian you can install redis using apt-get:
 
-    $ sudo apt-get install redis-server
+```bash
+$ sudo apt-get install redis-server
+```
 
 Otherwise you can compile it from source using the instructions on the redis.io website: <http://redis.io/download>
 
@@ -26,17 +32,23 @@ _Note: redis is not officially supported on windows_
 
 Then we need to add split as a dependency, so we add the following to our `Gemfile`:
 
-    gem 'split'
+```ruby
+gem 'split'
+```
 
 If you are using Ruby 1.8.x then you will likely want to also use the SystemTimer gem if you want to make sure the Redis client will not hang.
 
 Put the following in your gemfile as well:
 
-    gem 'SystemTimer'
+```ruby
+gem 'SystemTimer'
+```
 
 Then update your bundle with:
 
-    $ bundle install
+```bash
+$ bundle install
+```
 
 # Config
 
@@ -46,21 +58,27 @@ Split is designed to work out of the box and requires zero configuration but the
 
 Split ignores visitors that appear to be robots or spiders to avoid skewing any results, by default compares the useragent of the visit with this regular expression:
 
-    /\b(Baidu|Gigabot|Googlebot|libwww-perl|lwp-trivial|msnbot|SiteUptime|Slurp|WordPress|ZIBB|ZyBorg)\b/i
+```regex
+/\b(Baidu|Gigabot|Googlebot|libwww-perl|lwp-trivial|msnbot|SiteUptime|Slurp|WordPress|ZIBB|ZyBorg)\b/i
+```
 
 You can override this by putting the following code in `config/initializers/split.rb`:
 
-    Split.configure do |config|
-      config.robot_regex = /my_custom_robot_regex/
-    end
+```ruby
+Split.configure do |config|
+  config.robot_regex = /my_custom_robot_regex/
+end
+```
 
 ## Ignore visits from certain ip addresses
 
 Split also has the ability to ignore visits from a range of ip addresses, you may wish to ignore yourself or people from your office from skewing the results so you can add the following code to `config/initializers/split.rb`:
 
-    Split.configure do |config|
-      config.ignore_ip_addresses << '81.19.48.130'
-    end
+```ruby
+Split.configure do |config|
+  config.ignore_ip_addresses << '81.19.48.130'
+end
+```
 
 Note: `config.ignore_ip_addresses` expects an array of ip addresses
 
@@ -77,8 +95,10 @@ can re-use the existing connection.
 
 Some different examples of changing the redis config:
 
-    Split.redis = 'localhost:6379'
-    Split.redis = $redis
+```ruby
+Split.redis = 'localhost:6379'
+Split.redis = $redis
+```
 
 For our rails app we have a `config/initializers/split.rb` file where
 we load `config/split.yml` by hand and set the Redis information
@@ -86,19 +106,23 @@ appropriately.
 
 Here's our `config/split.yml`:
 
-    development: localhost:6379
-    test: localhost:6379
-    staging: redis1.example.com:6379
-    fi: localhost:6379
-    production: redis1.example.com:6379
+```yml
+development: localhost:6379
+test: localhost:6379
+staging: redis1.example.com:6379
+fi: localhost:6379
+production: redis1.example.com:6379
+```
 
 And our initializer (`config/initializers/split`):
 
-    rails_root = ENV['RAILS_ROOT'] || File.dirname(__FILE__) + '/../..'
-    rails_env = ENV['RAILS_ENV'] || 'development'
+```ruby
+rails_root = ENV['RAILS_ROOT'] || File.dirname(__FILE__) + '/../..'
+rails_env = ENV['RAILS_ENV'] || 'development'
 
-    split_config = YAML.load_file(rails_root + '/config/split.yml')
-    Split.redis = split_config[rails_env]
+split_config = YAML.load_file(rails_root + '/config/split.yml')
+Split.redis = split_config[rails_env]
+```
 
 ## Namespaces
 
@@ -112,7 +136,9 @@ in your Redis server.
 
 Simply use the `Split.redis.namespace` accessor:
 
-    Split.redis.namespace = "split:blog"
+```ruby
+Split.redis.namespace = "split:blog"
+```
 
 # Usage
 
@@ -120,23 +146,27 @@ Simply use the `Split.redis.namespace` accessor:
 
 To define an experiment you use the `ab_test` method in your controller or views to provide two or more different interfaces that your visitors may see. For example, in your view:
 
-    <h2><%= ab_test('form_title', 'Sign up now', 'Join Today') %></h2>
-
+```erb   
+<h2><%= ab_test('form_title', 'Sign up now', 'Join Today') %></h2>
+```
 This will set up a new experiment called **form_title** with two alternatives. 
 
 The first alternative ('Sign up now') is the control, it should be the original title that was already on the page and you test new alternatives against that. Do not add only new alternatives as you won't be able to tell if your test improved on the original or not.
 
 The second alternative ('Join Today') will be tested against the first to see if it is an improvement. You can add as many alternatives as you like:
 
-    <%= link_to ab_test('link_text', 'Signup', 'Join', 'Become a member', 'Signin', 'Login'), signup_path %>
-
+```erb
+<%= link_to ab_test('link_text', 'Signup', 'Join', 'Become a member', 'Signin', 'Login'), signup_path %>
+```
 But remember that it will take longer to reach a good confidence level the more alternatives you provide.
 
 ## Tracking conversions
 
 To measure how the alternative has impacted the conversion rate of your experiment you need to mark a visitor as reaching the conversion point. You do this with the `finished` method.
 
-    finished('link_text')
+```ruby
+finished('link_text')
+```
 
 Usually you would place this in your controller, for example after a user has been created during the signup process.
 
@@ -150,26 +180,34 @@ Split comes with a Sinatra-based front end to get an overview of how your experi
 
 You can mount this inside your app using Rack::URLMap in your `config.ru`
 
-    require 'split/dashboard'
+```ruby
+require 'split/dashboard'
 
-    run Rack::URLMap.new \
-      "/"       => Your::App.new,
-      "/split" => Split::Dashboard.new
+run Rack::URLMap.new \
+  "/"       => Your::App.new,
+  "/split" => Split::Dashboard.new
+```
 
 You may want to password protect that page, you can do so with `Rack::Auth::Basic`
 
+```ruby
     Split::Dashboard.use Rack::Auth::Basic do |username, password|
       username == 'admin' && password == 'p4s5w0rd'
     end
+```
 
 You can also mount the dashboards within the rails router.
 
-Add the following to `config/initializers/split`
+Change the gamefile to the following:
 
-    require 'split/dashboard'
+```ruby
+gem 'split', require: 'split/dashboard'
+```
 
 Then in `config/routes` add:
 
-    Rails::Application.routes do
-      match "/split", :to => Split::Dashboard.new
-    end
+```ruby
+Rails::Application.routes do
+  mount Split::Dashboard, at: 'split'
+end
+```
