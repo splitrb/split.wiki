@@ -1,3 +1,5 @@
+A backend driver for split should satisfy the following interface:
+
 ```ruby
 module Split
   module Backends
