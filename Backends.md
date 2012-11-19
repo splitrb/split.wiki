@@ -3,12 +3,7 @@ A backend driver for split should satisfy the following interface:
 ```ruby
 module Split
   module Backends
-    module Driver
-      
-      def self.included(klass)
-        raise Split::Error("Don't include the driver!")  
-      end
-      
+    module <Driver>
       def server=(url)
       end
 
