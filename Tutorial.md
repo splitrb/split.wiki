@@ -201,13 +201,13 @@ You can also mount the dashboards within the rails router.
 Change the Gemfile to the following:
 
 ```ruby
-gem 'split', require: 'split/dashboard'
+gem 'split', require: 'split/dashboard' (For ruby 1.8.*, :require => 'split/dashboard')
 ```
 
 Then in `config/routes` add:
 
 ```ruby
 Rails::Application.routes do
-  mount Split::Dashboard, at: 'split'
+  mount Split::Dashboard, at: 'split' (For ruby 1.8.*, :at => 'split')
 end
 ```
