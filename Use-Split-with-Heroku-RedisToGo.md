@@ -22,10 +22,19 @@ Split::Dashboard.use Rack::Auth::Basic do |username, password|
   username == 'fire_in' && password == 'the_hole' # This one is fake :P
 end
 
-Split.redis.namespace = "split:blog" # Any name you want
+if ENV["REDISTOGO_URL"]
+   uri = URI.parse(ENV["REDISTOGO_URL"])
+   namespace = ["split", "myapp", Rails.env].join(":")
 
-# Make Split use Redis To Go on Heroku
-Split.redis = ENV["REDISTOGO_URL"] if ENV["REDISTOGO_URL"]
+   redis = Redis.new(host: uri.host,
+                     port: uri.port,
+                     password: uri.password,
+                     thread_safe: true
+                    )
+
+   redis_namespace = Redis::Namespace.new(namespace, redis: redis)
+
+Split.redis = redis_namespace
 ```
 
 Happy A/B Testing! :3
