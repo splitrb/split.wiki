@@ -34,7 +34,8 @@ if ENV["REDISTOGO_URL"]
 
    redis_namespace = Redis::Namespace.new(namespace, redis: redis)
 
-Split.redis = redis_namespace
+   Split.redis = redis_namespace
+end
 ```
 
 Happy A/B Testing! :3
