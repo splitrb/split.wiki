@@ -151,7 +151,7 @@ To define an experiment you use the `ab_test` method in your controller or views
 ```
 This will set up a new experiment called **form_title** with two alternatives. 
 
-The first alternative ('Sign up now') is the control, it should be the original title that was already on the page and you test new alternatives against that. Do not add only new alternatives as you won't be able to tell if your test improved on the original or not.
+The first alternative ('Sign up now') is the control, it should be the original title that was already on the page and you test new alternatives against that. Do not add any new alternatives as you won't be able to tell if your test improved on the original or not.
 
 The second alternative ('Join Today') will be tested against the first to see if it is an improvement. You can add as many alternatives as you like:
 
