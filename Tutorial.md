@@ -162,10 +162,10 @@ But remember that it will take longer to reach a good confidence level the more 
 
 ## Tracking conversions
 
-To measure how the alternative has impacted the conversion rate of your experiment you need to mark a visitor as reaching the conversion point. You do this with the `finished` method.
+To measure how the alternative has impacted the conversion rate of your experiment you need to mark a visitor as reaching the conversion point. You do this with the `ab_finished` method.
 
 ```ruby
-finished('link_text')
+ab_finished('link_text')
 ```
 
 Usually you would place this in your controller, for example after a user has been created during the signup process.
