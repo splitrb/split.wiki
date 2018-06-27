@@ -11,7 +11,6 @@ Split is a Rack-based A/B testing framework designed to work with Rails, Sinatra
 
 ## Examples
 
-* [Using with Rails](https://github.com/semanticart/split-rails-example)
 * [Using with Sinatra](https://github.com/andrew/split-sinatra-example)
 
 ## Extensions
