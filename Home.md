@@ -8,6 +8,7 @@ Split is a Rack-based A/B testing framework designed to work with Rails, Sinatra
 * [[Caching]] - Techniques and tips for using split with heavily cached pages
 * [[Hints and tips]] - Further explanation of key terms and uses of Split
 * [[Use Split with Heroku RedisToGo]] - So you want to use it on Heroku?
+* [[Use Split outside a web request]] - Use split asynchronously or outside a web request
 
 ## Examples
 
