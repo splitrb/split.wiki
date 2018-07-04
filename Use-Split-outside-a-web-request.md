@@ -27,7 +27,7 @@ I don't know why I have to call choose! on trial again, it seems that the trial'
 Doing this will set a lot of redis objects and reset or delete the experiment will not delete them.
 
 ```ruby
-# Delete useless key when you have finish your A/B test
+# Delete useless keys when you have finish your A/B test
 redis = Redis.new(:url => "redis://localhost:6379/3")
 keys = redis.keys("persistence:thing*")
 keys.each do |k|
