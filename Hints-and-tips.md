@@ -49,6 +49,6 @@ When you want to retake the code simply click “Reset Data” or “Delete” f
 
    * Conversion Rate Column
       * The conversion rate has 2 attributes
-            * The percentage that appears in black letters that is calculated by the percentage of those who took the test and finalized.
+         * The percentage that appears in black letters that is calculated by the percentage of those who took the test and finalized.
 
-            * The percentage that appears in red or green color that is the percentage of comparison to the control alternative. This is calculated by: ( Alternatives’ Conversion / Controls’ Conversion) - 1
+         * The percentage that appears in red or green color that is the percentage of comparison to the control alternative. This is calculated by: ( Alternatives’ Conversion / Controls’ Conversion) - 1
