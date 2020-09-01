@@ -22,6 +22,14 @@ trial.choose!
 trial.complete!
 ```
 
+```ruby
+# Getting active experiments from a given user
+
+ab_user = Split::User.new(nil, Split::Persistence::RedisAdapter.new(nil, 'user_id'))
+ab_user.active_experiments
+# => {"link_text_2"=>"Click Here"}
+```
+
 I don't know why I have to call choose! on trial again, it seems that the trial's alternative can't be found. Anyway, because the key is the same, the alternative should not be changed.
 
 Doing this will set a lot of redis objects and reset or delete the experiment will not delete them.
