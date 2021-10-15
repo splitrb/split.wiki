@@ -18,6 +18,11 @@ You will have to remove all the ab_test code and finalization that was used for 
 There is no such function currently (v 0.4.1) so as to PAUSE an experiment, but you can always select an option to show temporarily (probably the one you have set as the control) without removing the ab_test code and the experiment. 
 When you want to retake the code simply click “Reset Data” or “Delete” from the dashboard. It will remove all the data and start the experiment from scratch with a new version number
 
+   * Privately test experiment alternative while showing control to public?
+     - Set the experiment percentages to 100% for the control, 0% for other variants. The control will always be shown to the public.
+     - To privately test a variant, override using the "Force for current user" button on the split dashboard or use a [querystring override](https://github.com/splitrb/split#overriding-alternatives).
+     - Once private testing is finished, change the percentages to the desired values. The control will need to be less than 100%, and the variants greater than 0%. Be sure to "Reset Data" for the experiment in the split dashboard so the experiment is restarted and not tainted by the earlier testing.
+
 * Split Dashboard 
    * Delete Button
       * It erases everything from the current expirement concerning the data assembled
